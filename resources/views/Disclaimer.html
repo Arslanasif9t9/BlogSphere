@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BlogSphere Disclaimer: Read our legal disclosures about content accuracy, affiliate relationships, and professional advice limitations.">
+    <meta name="keywords" content="disclaimer, legal disclosure, affiliate disclosure, content accuracy, professional advice, BlogSphere disclaimer">
+    <meta name="author" content="BlogSphere Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourblog.com/disclaimer">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Disclaimer",
+        "description": "Legal disclaimer for BlogSphere website",
+        "publisher": {
+            "@type": "Organization",
+            "name": "BlogSphere",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://yourblog.com/logo.png"
+            }
+        }
+    }
+    </script>
+    
+    <title>Disclaimer | Legal Disclosures & Affiliate Disclaimer - BlogSphere</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- Header Section -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <i class="fas fa-pen-nib text-2xl text-primary"></i>
+                        <span class="text-xl font-bold text-dark">BlogSphere</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-dark hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="blog.html" class="text-dark hover:text-primary font-medium transition-colors">Blog</a>
+                    <a href="about.html" class="text-dark hover:text-primary font-medium transition-colors">About</a>
+                    <a href="contact.html" class="text-dark hover:text-primary font-medium transition-colors">Contact</a>
+                </nav>
+                
+                <!-- Search and Auth -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-dark hover:text-primary transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="#" class="hidden md:inline-block bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors">Subscribe</a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden text-dark">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+                <div class="flex flex-col space-y-3 mt-4">
+                    <a href="index.html" class="text-dark hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="blog.html" class="text-dark hover:text-primary font-medium transition-colors">Blog</a>
+                    <a href="about.html" class="text-dark hover:text-primary font-medium transition-colors">About</a>
+                    <a href="contact.html" class="text-dark hover:text-primary font-medium transition-colors">Contact</a>
+                    <a href="#" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors text-center">Subscribe</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="bg-white py-4 border-b">
+        <div class="container mx-auto px-4">
+            <nav class="flex text-sm" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="index.html" class="text-gray-500 hover:text-primary transition-colors">Home</a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2 text-xs"></i>
+                            <span class="text-primary font-medium">Disclaimer</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="py-12 md:py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6">Disclaimer</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Important Legal Disclosures and Limitations</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 text-sm">
+                    <div class="bg-white bg-opacity-20 rounded-full px-4 py-2">
+                        <i class="fas fa-balance-scale mr-2"></i>Legal Compliance
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-full px-4 py-2">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Important Disclosures
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-full px-4 py-2">
+                        <i class="fas fa-sync-alt mr-2"></i>Last Updated: June 2023
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <section class="py-8 bg-white border-b">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#general-disclaimer" class="text-gray-600 hover:text-primary transition-colors font-medium">General Disclaimer</a>
+                <a href="#professional-advice" class="text-gray-600 hover:text-primary transition-colors font-medium">Professional Advice</a>
+                <a href="#affiliate-disclosure" class="text-gray-600 hover:text-primary transition-colors font-medium">Affiliate Disclosure</a>
+                <a href="#external-links" class="text-gray-600 hover:text-primary transition-colors font-medium">External Links</a>
+                <a href="#testimonials" class="text-gray-600 hover:text-primary transition-colors font-medium">Testimonials</a>
+                <a href="#liability" class="text-gray-600 hover:text-primary transition-colors font-medium">Liability</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer Content -->
+    <section class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Important Notice -->
+                <div class="bg-red-50 border border-red-200 rounded-xl p-6 mb-8">
+                    <div class="flex items-start">
+                        <i class="fas fa-exclamation-circle text-red-500 text-2xl mr-4 mt-1"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-red-700 mb-2">Important Legal Notice</h3>
+                            <p class="text-red-700">
+                                Please read this disclaimer carefully before using our website. By accessing and using BlogSphere, you accept and agree to be bound by the terms of this disclaimer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- General Disclaimer -->
+                <div id="general-disclaimer" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">1. General Disclaimer</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-4">
+                            The information provided on BlogSphere (the "Website") is for general informational and educational purposes only. All information on the Website is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Website.
+                        </p>
+                        <p class="text-gray-600">
+                            Under no circumstance shall we have any liability to you for any loss or damage of any kind incurred as a result of the use of the Website or reliance on any information provided on the Website. Your use of the Website and your reliance on any information on the Website is solely at your own risk.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Professional Advice -->
+                <div id="professional-advice" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">2. No Professional Advice</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <div class="flex items-start mb-6">
+                            <i class="fas fa-user-md text-2xl text-primary mr-4 mt-1"></i>
+                            <div>
+                                <h3 class="text-xl font-bold mb-3 text-primary">Not Professional Advice</h3>
+                                <p class="text-gray-600 mb-4">
+                                    The content on this Website does not constitute professional advice of any kind. The information provided is not intended to be a substitute for professional medical, legal, financial, or other professional advice.
+                                </p>
+                                <p class="text-gray-600">
+                                    Always seek the advice of qualified professionals regarding any medical condition, financial decision, legal matter, or other professional concerns. Never disregard professional medical advice or delay in seeking it because of something you have read on this Website.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-2">Medical & Health Content</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Health and wellness information on this site is for educational purposes only and is not medical advice. Consult healthcare professionals for medical concerns.
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-2">Financial Content</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Financial information provided is for educational purposes and should not be considered financial advice. Consult financial advisors for investment decisions.
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-2">Legal Content</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Legal information is for general knowledge only and does not constitute legal advice. Consult qualified attorneys for legal matters.
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-2">Technical Content</h4>
+                                <p class="text-gray-600 text-sm">
+                                    Technical guides and tutorials are provided as-is. Users should exercise caution and backup data before implementing technical changes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Affiliate Disclosure -->
+                <div id="affiliate-disclosure" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">3. Affiliate Disclosure</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 mb-6">
+                            <h3 class="text-xl font-bold mb-3 text-yellow-700">
+                                <i class="fas fa-hand-holding-usd mr-2"></i>
+                                Advertising and Affiliate Relationships
+                            </h3>
+                            <p class="text-yellow-700 mb-4">
+                                BlogSphere participates in various affiliate marketing programs, which means we may get paid commissions on purchases made through our links to retailer sites.
+                            </p>
+                            <p class="text-yellow-700">
+                                We are a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for us to earn fees by linking to Amazon.com and affiliated sites.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Transparency Commitment</h4>
+                                    <p class="text-gray-600">We always disclose affiliate relationships and only recommend products/services we believe will provide value to our readers.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">No Additional Cost</h4>
+                                    <p class="text-gray-600">Using our affiliate links doesn't cost you anything extra. In some cases, you may receive special discounts.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Independent Opinions</h4>
+                                    <p class="text-gray-600">Our reviews and recommendations are based on independent research and experience, not influenced by affiliate commissions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Links -->
+                <div id="external-links" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">4. External Links Disclaimer</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-6">
+                            The Website may contain (or you may be sent through the Website) links to other websites or content belonging to or originating from third parties. Such external links are not investigated, monitored, or checked for accuracy, adequacy, validity, reliability, availability, or completeness by us.
+                        </p>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                            <h4 class="font-bold text-blue-700 mb-3">Third-Party Content</h4>
+                            <p class="text-blue-700">
+                                We do not warrant, endorse, guarantee, or assume responsibility for the accuracy or reliability of any information offered by third-party websites linked through the Website or any website or feature linked in any banner or other advertising.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonials -->
+                <div id="testimonials" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">5. Testimonials Disclaimer</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-6">
+                            The Website may contain testimonials by users of our products and/or services. These testimonials reflect the real-life experiences and opinions of such users. However, the experiences are personal to those particular users, and may not necessarily be representative of all users of our products and/or services.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-2">Individual Results</h4>
+                                <p class="text-gray-600 text-sm">
+                                    We do not claim, and you should not assume, that all users will have the same experiences. Your individual results may vary.
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-2">Verification</h4>
+                                <p class="text-gray-600 text-sm">
+                                    The testimonials on the Website are submitted in various forms and are reviewed by us before being posted.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liability -->
+                <div id="liability" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">6. Limitation of Liability</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <div class="flex items-start mb-6">
+                            <i class="fas fa-gavel text-2xl text-red-500 mr-4 mt-1"></i>
+                            <div>
+                                <p class="text-gray-600 mb-4">
+                                    To the maximum extent permitted by applicable law, in no event shall BlogSphere, its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from:
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3 ml-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                <p class="text-gray-600">Your access to or use of or inability to access or use the Website</p>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                <p class="text-gray-600">Any conduct or content of any third party on the Website</p>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                <p class="text-gray-600">Any content obtained from the Website</p>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i>
+                                <p class="text-gray-600">Unauthorized access, use, or alteration of your transmissions or content</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fair Use -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">7. Fair Use Notice</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-4">
+                            The Website may contain copyrighted material the use of which has not always been specifically authorized by the copyright owner. We are making such material available in our efforts to advance understanding of educational, environmental, scientific, and other issues.
+                        </p>
+                        <p class="text-gray-600">
+                            We believe this constitutes a "fair use" of any such copyrighted material as provided for in section 107 of the US Copyright Law. If you wish to use copyrighted material from the Website for purposes of your own that go beyond "fair use," you must obtain permission from the copyright owner.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Consent -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">8. Consent</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600">
+                            By using our Website, you hereby consent to our disclaimer and agree to its terms. Should we update, amend, or make any changes to this document, those changes will be prominently posted here.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="bg-gradient-to-r from-primary to-secondary text-white rounded-xl p-8">
+                    <h2 class="text-2xl font-bold mb-4">Questions About This Disclaimer?</h2>
+                    <p class="mb-6 opacity-90">
+                        If you have any questions about this Disclaimer, please contact us:
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-xl mr-4"></i>
+                            <a href="mailto:legal@blogsphere.com" class="hover:underline">legal@blogsphere.com</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-xl mr-4"></i>
+                            <a href="tel:+15550123" class="hover:underline">+1 (555) 0123</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-xl mr-4"></i>
+                            <span>123 Blog Street, San Francisco, CA 94105</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Column -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-pen-nib text-2xl text-primary"></i>
+                        <span class="text-xl font-bold">BlogSphere</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Your gateway to knowledge, inspiration, and community through quality content.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="privacy-policy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="cookies.html" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a></li>
+                        <li><a href="disclaimer.html" class="text-white font-medium">Disclaimer</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Compliance -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Compliance</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">GDPR</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">CCPA</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Accessibility</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 BlogSphere. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

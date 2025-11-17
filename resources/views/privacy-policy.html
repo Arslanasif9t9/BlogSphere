@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BlogSphere Privacy Policy. Learn how we collect, use, and protect your personal information. We are committed to transparency and data protection.">
+    <meta name="keywords" content="privacy policy, data protection, GDPR, CCPA, cookies, personal data, BlogSphere privacy">
+    <meta name="author" content="BlogSphere Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourblog.com/privacy-policy">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Privacy Policy",
+        "description": "BlogSphere Privacy Policy - How we collect, use, and protect your personal information",
+        "publisher": {
+            "@type": "Organization",
+            "name": "BlogSphere",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://yourblog.com/logo.png"
+            }
+        }
+    }
+    </script>
+    
+    <title>Privacy Policy | BlogSphere - Data Protection & Privacy Information</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- Header Section -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <i class="fas fa-pen-nib text-2xl text-primary"></i>
+                        <span class="text-xl font-bold text-dark">BlogSphere</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-dark hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="#" class="text-dark hover:text-primary font-medium transition-colors">Categories</a>
+                    <a href="about.html" class="text-dark hover:text-primary font-medium transition-colors">About</a>
+                    <a href="contact.html" class="text-dark hover:text-primary font-medium transition-colors">Contact</a>
+                </nav>
+                
+                <!-- Search and Auth -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-dark hover:text-primary transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="#" class="hidden md:inline-block bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors">Subscribe</a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden text-dark">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+                <div class="flex flex-col space-y-3 mt-4">
+                    <a href="index.html" class="text-dark hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="#" class="text-dark hover:text-primary font-medium transition-colors">Categories</a>
+                    <a href="about.html" class="text-dark hover:text-primary font-medium transition-colors">About</a>
+                    <a href="contact.html" class="text-dark hover:text-primary font-medium transition-colors">Contact</a>
+                    <a href="#" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-colors text-center">Subscribe</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="bg-white py-4 border-b">
+        <div class="container mx-auto px-4">
+            <nav class="flex text-sm" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="index.html" class="text-gray-500 hover:text-primary transition-colors">Home</a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2 text-xs"></i>
+                            <span class="text-primary font-medium">Privacy Policy</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="py-12 md:py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6">Privacy Policy</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Your privacy is important to us. Learn how we protect and manage your personal information.</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 text-sm">
+                    <div class="bg-white bg-opacity-20 rounded-full px-4 py-2">
+                        <i class="fas fa-shield-alt mr-2"></i>Last Updated: June 2023
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-full px-4 py-2">
+                        <i class="fas fa-file-contract mr-2"></i>Compliant with GDPR & CCPA
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <section class="py-8 bg-white border-b">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#information-collection" class="text-gray-600 hover:text-primary transition-colors font-medium">Information We Collect</a>
+                <a href="#cookies" class="text-gray-600 hover:text-primary transition-colors font-medium">Cookies & Tracking</a>
+                <a href="#data-usage" class="text-gray-600 hover:text-primary transition-colors font-medium">How We Use Data</a>
+                <a href="#data-sharing" class="text-gray-600 hover:text-primary transition-colors font-medium">Data Sharing</a>
+                <a href="#user-rights" class="text-gray-600 hover:text-primary transition-colors font-medium">Your Rights</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary transition-colors font-medium">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Content -->
+    <section class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Introduction -->
+                <div class="mb-12">
+                    <p class="text-lg text-gray-600 mb-6">
+                        At BlogSphere, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
+                    </p>
+                    <div class="bg-blue-50 border-l-4 border-primary p-6 rounded">
+                        <p class="text-gray-700">
+                            <strong>Note:</strong> By using our website, you consent to the data practices described in this policy. We encourage you to read this Privacy Policy carefully.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Information Collection -->
+                <div id="information-collection" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">1. Information We Collect</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-light rounded-xl p-6">
+                            <h3 class="text-xl font-bold mb-4 text-primary">Personal Information</h3>
+                            <p class="text-gray-600 mb-4">We may collect personal information that you voluntarily provide to us, including:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                                <li>Name and contact information (email address, etc.)</li>
+                                <li>Demographic information (age, gender, location)</li>
+                                <li>Account credentials when you register</li>
+                                <li>Communication preferences</li>
+                                <li>Payment information for premium services</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-light rounded-xl p-6">
+                            <h3 class="text-xl font-bold mb-4 text-primary">Automatically Collected Information</h3>
+                            <p class="text-gray-600 mb-4">When you visit our website, we automatically collect certain information, including:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                                <li>IP address and device information</li>
+                                <li>Browser type and version</li>
+                                <li>Pages visited and time spent on pages</li>
+                                <li>Referring website addresses</li>
+                                <li>Clickstream data and browsing patterns</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cookies -->
+                <div id="cookies" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">2. Cookies and Tracking Technologies</h2>
+                    
+                    <div class="bg-light rounded-xl p-6 mb-6">
+                        <p class="text-gray-600 mb-4">
+                            We use cookies and similar tracking technologies to track activity on our website and hold certain information. Cookies are files with a small amount of data that may include an anonymous unique identifier.
+                        </p>
+                        
+                        <h3 class="text-xl font-bold mb-4 text-primary">Types of Cookies We Use</h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-green-500 pl-4">
+                                <h4 class="font-bold text-gray-800">Essential Cookies</h4>
+                                <p class="text-gray-600">Required for the website to function properly and cannot be switched off.</p>
+                            </div>
+                            <div class="border-l-4 border-blue-500 pl-4">
+                                <h4 class="font-bold text-gray-800">Performance Cookies</h4>
+                                <p class="text-gray-600">Help us understand how visitors interact with our website.</p>
+                            </div>
+                            <div class="border-l-4 border-purple-500 pl-4">
+                                <h4 class="font-bold text-gray-800">Functionality Cookies</h4>
+                                <p class="text-gray-600">Enable enhanced functionality and personalization.</p>
+                            </div>
+                            <div class="border-l-4 border-orange-500 pl-4">
+                                <h4 class="font-bold text-gray-800">Targeting/Advertising Cookies</h4>
+                                <p class="text-gray-600">Set by our advertising partners to build a profile of your interests.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AdSense Specific Section -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-4 text-yellow-700">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            Google AdSense & Third-Party Advertising
+                        </h3>
+                        <p class="text-gray-700 mb-4">
+                            We use Google AdSense to display advertisements on our website. Google AdSense uses cookies to serve ads based on your prior visits to our website or other websites.
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to our site and/or other sites on the Internet.
+                        </p>
+                        <p class="text-gray-700">
+                            You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" class="text-primary hover:underline font-medium">Google's Ads Settings</a> or by visiting <a href="https://www.aboutads.info" class="text-primary hover:underline font-medium">www.aboutads.info</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Data Usage -->
+                <div id="data-usage" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">3. How We Use Your Information</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-light rounded-xl p-6">
+                            <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-cogs text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Service Operation</h3>
+                            <p class="text-gray-600">To operate and maintain our website, provide content, and process transactions.</p>
+                        </div>
+                        
+                        <div class="bg-light rounded-xl p-6">
+                            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-user-cog text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Personalization</h3>
+                            <p class="text-gray-600">To personalize your experience and deliver content relevant to your interests.</p>
+                        </div>
+                        
+                        <div class="bg-light rounded-xl p-6">
+                            <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-chart-line text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Analytics</h3>
+                            <p class="text-gray-600">To analyze website performance and improve our content and services.</p>
+                        </div>
+                        
+                        <div class="bg-light rounded-xl p-6">
+                            <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-bullhorn text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Marketing</h3>
+                            <p class="text-gray-600">To send promotional communications, with your consent where required.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Sharing -->
+                <div id="data-sharing" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">4. Data Sharing and Disclosure</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-6">
+                            We do not sell, trade, or otherwise transfer your personally identifiable information to third parties without your consent, except in the following circumstances:
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Service Providers</h4>
+                                    <p class="text-gray-600">We share information with trusted third parties who assist us in operating our website and conducting our business.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Legal Requirements</h4>
+                                    <p class="text-gray-600">We may disclose information when required by law or to protect our rights, property, or safety.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Business Transfers</h4>
+                                    <p class="text-gray-600">In connection with any merger, sale of company assets, or acquisition of all or a portion of our business.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Advertising Partners</h4>
+                                    <p class="text-gray-600">We work with third-party advertising partners, including Google AdSense, to display ads on our website.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Rights -->
+                <div id="user-rights" class="mb-12 scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">5. Your Rights and Choices</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-light rounded-xl p-6">
+                            <h3 class="text-xl font-bold mb-4 text-primary">Access and Control</h3>
+                            <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-eye mt-1 mr-3 text-primary"></i>
+                                    <span>Right to access your personal data</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-edit mt-1 mr-3 text-primary"></i>
+                                    <span>Right to correct inaccurate data</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-trash-alt mt-1 mr-3 text-primary"></i>
+                                    <span>Right to delete your personal data</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-ban mt-1 mr-3 text-primary"></i>
+                                    <span>Right to restrict processing</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-light rounded-xl p-6">
+                            <h3 class="text-xl font-bold mb-4 text-primary">Communication Preferences</h3>
+                            <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                                    <span>Opt-out of marketing communications</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-cookie mt-1 mr-3 text-primary"></i>
+                                    <span>Manage cookie preferences</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-ad mt-1 mr-3 text-primary"></i>
+                                    <span>Opt-out of personalized advertising</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-download mt-1 mr-3 text-primary"></i>
+                                    <span>Right to data portability</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mt-6">
+                        <h3 class="text-xl font-bold mb-3 text-blue-700">Exercise Your Rights</h3>
+                        <p class="text-gray-700 mb-4">
+                            To exercise any of these rights, please contact us using the information provided in the "Contact Us" section below. We will respond to your request within 30 days.
+                        </p>
+                        <p class="text-gray-700">
+                            For cookie preferences, you can also use our <a href="#" class="text-primary hover:underline font-medium">Cookie Settings</a> tool to manage your preferences.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Data Security -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">6. Data Security</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <div class="flex items-start mb-4">
+                            <i class="fas fa-shield-alt text-2xl text-primary mr-4 mt-1"></i>
+                            <div>
+                                <p class="text-gray-600">
+                                    We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet or electronic storage is 100% secure.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <i class="fas fa-lock text-2xl text-green-500 mb-2"></i>
+                                <p class="font-medium">SSL Encryption</p>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <i class="fas fa-user-shield text-2xl text-blue-500 mb-2"></i>
+                                <p class="font-medium">Access Controls</p>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <i class="fas fa-server text-2xl text-purple-500 mb-2"></i>
+                                <p class="font-medium">Secure Servers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- International Transfers -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">7. International Data Transfers</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-4">
+                            Your information may be transferred to and maintained on computers located outside of your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those of your jurisdiction.
+                        </p>
+                        <p class="text-gray-600">
+                            We ensure appropriate safeguards are in place to protect your personal data when transferred internationally, including using standard contractual clauses approved by the European Commission.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Children's Privacy -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">8. Children's Privacy</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600">
+                            Our website is not intended for children under the age of 16. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Policy Updates -->
+                <div class="mb-12">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">9. Changes to This Policy</h2>
+                    
+                    <div class="bg-light rounded-xl p-6">
+                        <p class="text-gray-600 mb-4">
+                            We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.
+                        </p>
+                        <p class="text-gray-600">
+                            We encourage you to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div id="contact" class="scroll-mt-20">
+                    <h2 class="text-3xl font-serif font-bold text-dark mb-6">10. Contact Us</h2>
+                    
+                    <div class="bg-gradient-to-r from-primary to-secondary text-white rounded-xl p-8">
+                        <h3 class="text-2xl font-bold mb-4">Have Questions About Our Privacy Policy?</h3>
+                        <p class="mb-6 opacity-90">
+                            If you have any questions about this Privacy Policy or our data practices, please don't hesitate to contact us:
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-xl mr-4"></i>
+                                <a href="mailto:privacy@blogsphere.com" class="hover:underline">privacy@blogsphere.com</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-xl mr-4"></i>
+                                <a href="tel:+15550123" class="hover:underline">+1 (555) 0123</a>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-xl mr-4"></i>
+                                <span>123 Blog Street, San Francisco, CA 94105</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-white bg-opacity-20 rounded-lg">
+                            <p class="text-sm">
+                                <strong>Data Protection Officer:</strong> For specific data protection inquiries, you can contact our Data Protection Officer at <a href="mailto:dpo@blogsphere.com" class="underline">dpo@blogsphere.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Column -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-pen-nib text-2xl text-primary"></i>
+                        <span class="text-xl font-bold">BlogSphere</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Your gateway to knowledge, inspiration, and community through quality content.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="privacy-policy.html" class="text-white font-medium">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="cookies.html" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a></li>
+                        <li><a href="disclaimer.html" class="text-gray-400 hover:text-white transition-colors">Disclaimer</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Compliance -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Compliance</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">GDPR</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">CCPA</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Accessibility</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 BlogSphere. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
