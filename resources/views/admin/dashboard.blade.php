@@ -72,11 +72,11 @@
                 <i class="fas fa-chart-bar w-5"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="{{ route('posts.index') }}" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="/admin/posts" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-newspaper w-5"></i>
                 <span>Posts</span>
             </a>
-            <a href="{{ route('categories.index') }}" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="/admin/categories" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-tags w-5"></i>
                 <span>Categories</span>
             </a>
@@ -121,7 +121,7 @@
                 <div class="flex justify-between items-center">
                     <div>
                         <h1 class="text-2xl font-bold text-dark">Dashboard</h1>
-                        <p class="text-gray-600">Welcome back, {{ Auth::user()->display_name }}!</p>
+                        <p class="text-gray-600">Welcome back, {{ $user->username }}!</p>
                     </div>
                     <div class="flex items-center space-x-4">
                         <div class="text-sm text-gray-500">
@@ -147,7 +147,7 @@
                             <i class="fas fa-plus text-primary text-xl"></i>
                         </div>
                     </div>
-                    <a href="{{ route('posts.create') }}" class="block w-full mt-4 bg-primary text-white py-2 px-4 rounded-lg hover:bg-secondary transition-colors text-center">
+                    <a href="/admin/posts" class="block w-full mt-4 bg-primary text-white py-2 px-4 rounded-lg hover:bg-secondary transition-colors text-center">
                         Create Post
                     </a>
                 </div>
@@ -162,7 +162,7 @@
                             <i class="fas fa-tags text-green-500 text-xl"></i>
                         </div>
                     </div>
-                    <a href="{{ route('categories.index') }}" class="block w-full mt-4 bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors text-center">
+                    <a href="/admin/categories" class="block w-full mt-4 bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600 transition-colors text-center">
                         Manage Categories
                     </a>
                 </div>
@@ -248,14 +248,14 @@
                             <div>
                                 <h4 class="font-medium text-dark">{{ $post->title }}</h4>
                                 <p class="text-gray-500 text-sm">
-                                    {{ $post->category_name }} • {{ $post->created_at->format('F j, Y') }}
+                                    {{ $post->category_name }} • {{ \Carbon\Carbon::parse($post->created_at)->format('F j, Y') }}
                                 </p>
                             </div>
                             <div class="flex space-x-2">
-                                <a href="{{ route('posts.edit', $post->id) }}" class="text-blue-500 hover:text-blue-700">
+                                <a href="/admin/posts" class="text-blue-500 hover:text-blue-700">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form action="{{ route('posts.destroy', $post->id) }}" method="POST" class="inline">
+                                <form action="admin/posts" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-500 hover:text-red-700" onclick="return confirm('Are you sure?')">
@@ -276,7 +276,7 @@
                 <!-- Quick Draft -->
                 <div class="bg-white rounded-xl shadow-sm p-6 border">
                     <h2 class="text-xl font-bold text-dark mb-6">Quick Draft</h2>
-                    <form action="{{ route('posts.store') }}" method="POST" class="space-y-4">
+                    <form action="admin/posts" method="POST" class="space-y-4">
                         @csrf
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>

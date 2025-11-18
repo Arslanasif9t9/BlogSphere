@@ -53,9 +53,16 @@
             border-radius: 6px;
             border: 2px solid #e5e7eb;
         }
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
+    <!-- CSRF Token for AJAX requests -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Mobile Menu Button -->
     <button id="mobileMenuButton" class="md:hidden fixed top-4 left-4 z-50 bg-primary text-white p-2 rounded-lg">
         <i class="fas fa-bars"></i>
@@ -74,26 +81,29 @@
 
         <!-- Navigation -->
         <nav class="p-4 space-y-2">
-            <a href="dashboard.html" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="{{ route('dashboard') }}" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-chart-bar w-5"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="posts.html" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="/admin/posts" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-newspaper w-5"></i>
                 <span>Posts</span>
             </a>
-            <a href="categories.html" class="flex items-center space-x-3 p-3 bg-primary rounded-lg text-white">
+            <a href="/admin/categories" class="flex items-center space-x-3 p-3 bg-primary rounded-lg text-white">
                 <i class="fas fa-tags w-5"></i>
                 <span>Categories</span>
             </a>
-            <a href="../index.html" target="_blank" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="{{ url('/') }}" target="_blank" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-external-link-alt w-5"></i>
                 <span>View Site</span>
             </a>
-            <button id="logoutBtn" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-red-600 rounded-lg transition-colors w-full text-left">
-                <i class="fas fa-sign-out-alt w-5"></i>
-                <span>Logout</span>
-            </button>
+            <form action="{{ route('logout') }}" method="POST" class="w-full">
+                @csrf
+                <button type="submit" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-red-600 rounded-lg transition-colors w-full text-left">
+                    <i class="fas fa-sign-out-alt w-5"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
         </nav>
     </div>
 
@@ -117,6 +127,11 @@
 
         <!-- Main Content Area -->
         <main class="p-6">
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="flex justify-center items-center py-8 hidden">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+
             <!-- Categories Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="categoriesGrid">
                 <!-- Categories will be populated here -->
@@ -157,7 +172,7 @@
             <div class="p-6">
                 <form id="categoryForm" class="space-y-6">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Category Name</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category Name *</label>
                         <input type="text" 
                                id="categoryName"
                                required
@@ -166,7 +181,7 @@
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Slug (URL)</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Slug (URL) *</label>
                         <input type="text" 
                                id="categorySlug"
                                required
@@ -185,7 +200,7 @@
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Color</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Color *</label>
                         <div class="flex items-center space-x-4">
                             <div class="flex space-x-2">
                                 <button type="button" onclick="setCategoryColor('#3B82F6')" class="w-8 h-8 bg-blue-500 rounded-lg border-2 border-gray-300 hover:scale-110 transition-transform"></button>
@@ -196,8 +211,17 @@
                                 <button type="button" onclick="setCategoryColor('#06B6D4')" class="w-8 h-8 bg-cyan-500 rounded-lg border-2 border-gray-300 hover:scale-110 transition-transform"></button>
                             </div>
                             <div class="color-preview" id="colorPreview" style="background-color: #3B82F6;"></div>
-                            <input type="hidden" id="categoryColor" value="#3B82F6">
+                            <input type="hidden" id="categoryColor" value="#3B82F6" required>
                         </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Sort Order</label>
+                        <input type="number" 
+                               id="sortOrder"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                               placeholder="0"
+                               value="0">
                     </div>
                 </form>
             </div>
@@ -207,8 +231,9 @@
                     <button type="button" onclick="closeCategoryModal()" class="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors">
                         Cancel
                     </button>
-                    <button type="button" onclick="saveCategory()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
-                        Save Category
+                    <button type="button" onclick="saveCategory()" id="saveButton" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors flex items-center space-x-2">
+                        <i class="fas fa-save"></i>
+                        <span>Save Category</span>
                     </button>
                 </div>
             </div>
@@ -229,8 +254,9 @@
                     <button id="cancelDelete" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
                         Cancel
                     </button>
-                    <button id="confirmDelete" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors">
-                        Delete
+                    <button id="confirmDelete" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors flex items-center justify-center space-x-2">
+                        <i class="fas fa-trash"></i>
+                        <span>Delete</span>
                     </button>
                 </div>
             </div>
@@ -238,51 +264,21 @@
     </div>
 
     <script>
-        // Sample categories data
-        let categories = [
-            {
-                id: 1,
-                name: "Technology",
-                slug: "technology",
-                description: "Latest tech trends, gadget reviews, and digital innovation",
-                color: "#3B82F6",
-                postCount: 8
-            },
-            {
-                id: 2,
-                name: "Lifestyle",
-                slug: "lifestyle",
-                description: "Personal development, daily habits, and quality of life",
-                color: "#10B981",
-                postCount: 6
-            },
-            {
-                id: 3,
-                name: "Business",
-                slug: "business",
-                description: "Entrepreneurship, marketing, and career growth",
-                color: "#8B5CF6",
-                postCount: 5
-            },
-            {
-                id: 4,
-                name: "Food & Health",
-                slug: "food-health",
-                description: "Healthy recipes, nutrition tips, and wellness",
-                color: "#EF4444",
-                postCount: 3
-            },
-            {
-                id: 5,
-                name: "Travel",
-                slug: "travel",
-                description: "Destination guides and travel experiences",
-                color: "#F59E0B",
-                postCount: 2
-            }
-        ];
-
+        // Global variables
+        let categories = @json($categories ?? []);
         let currentEditingId = null;
+
+        // CSRF token for AJAX requests
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // API endpoints
+        const API_BASE = '/admin/categories';
+        const API_ROUTES = {
+            index: API_BASE,
+            store: API_BASE,
+            update: (id) => `${API_BASE}/${id}`,
+            destroy: (id) => `${API_BASE}/${id}`
+        };
 
         // Mobile menu toggle
         document.getElementById('mobileMenuButton').addEventListener('click', function() {
@@ -309,7 +305,7 @@
                 <div class="bg-white rounded-xl shadow-sm border p-6 hover:shadow-md transition-shadow">
                     <div class="flex items-start justify-between mb-4">
                         <div class="flex items-center space-x-3">
-                            <div class="w-12 h-12 rounded-lg flex items-center justify-center text-white" style="background-color: ${category.color}">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center text-white" style="background-color: ${category.color || '#3B82F6'}">
                                 <i class="fas fa-tag text-lg"></i>
                             </div>
                             <div>
@@ -326,25 +322,26 @@
                             </button>
                         </div>
                     </div>
-                    <p class="text-gray-600 text-sm mb-4">${category.description}</p>
+                    <p class="text-gray-600 text-sm mb-4">${category.description || 'No description'}</p>
                     <div class="flex justify-between items-center text-sm">
-                        <span class="text-gray-500">${category.postCount} posts</span>
+                        <span class="text-gray-500">${category.post_count || 0} posts</span>
                         <span class="text-gray-400">ID: ${category.id}</span>
                     </div>
                 </div>
             `).join('');
             
             // Render usage stats
+            const maxPosts = Math.max(...categories.map(c => c.post_count || 0));
             usageStats.innerHTML = categories.map(category => `
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-3">
-                        <div class="w-3 h-3 rounded-full" style="background-color: ${category.color}"></div>
+                        <div class="w-3 h-3 rounded-full" style="background-color: ${category.color || '#3B82F6'}"></div>
                         <span class="text-sm font-medium text-gray-700">${category.name}</span>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <span class="text-sm text-gray-500">${category.postCount} posts</span>
+                        <span class="text-sm text-gray-500">${category.post_count || 0} posts</span>
                         <div class="w-24 bg-gray-200 rounded-full h-2">
-                            <div class="h-2 rounded-full" style="background-color: ${category.color}; width: ${(category.postCount / Math.max(...categories.map(c => c.postCount))) * 100}%"></div>
+                            <div class="h-2 rounded-full" style="background-color: ${category.color || '#3B82F6'}; width: ${maxPosts > 0 ? ((category.post_count || 0) / maxPosts) * 100 : 0}%"></div>
                         </div>
                     </div>
                 </div>
@@ -356,6 +353,7 @@
             currentEditingId = null;
             document.getElementById('modalTitle').textContent = 'Create New Category';
             document.getElementById('categoryForm').reset();
+            document.getElementById('sortOrder').value = '0';
             setCategoryColor('#3B82F6');
             document.getElementById('categoryModal').classList.remove('hidden');
         }
@@ -382,19 +380,21 @@
                 document.getElementById('modalTitle').textContent = 'Edit Category';
                 document.getElementById('categoryName').value = category.name;
                 document.getElementById('categorySlug').value = category.slug;
-                document.getElementById('categoryDescription').value = category.description;
-                setCategoryColor(category.color);
+                document.getElementById('categoryDescription').value = category.description || '';
+                document.getElementById('sortOrder').value = category.sort_order || 0;
+                setCategoryColor(category.color || '#3B82F6');
                 document.getElementById('categoryModal').classList.remove('hidden');
             }
         }
 
-        function saveCategory() {
+        async function saveCategory() {
             const name = document.getElementById('categoryName').value.trim();
             const slug = document.getElementById('categorySlug').value.trim();
             const description = document.getElementById('categoryDescription').value.trim();
             const color = document.getElementById('categoryColor').value;
+            const sortOrder = parseInt(document.getElementById('sortOrder').value) || 0;
 
-            if (!name || !slug) {
+            if (!name || !slug || !color) {
                 alert('Please fill in all required fields');
                 return;
             }
@@ -405,43 +405,89 @@
                 return;
             }
 
-            // Check for duplicate slug
-            const duplicateSlug = categories.find(c => c.slug === slug && c.id !== currentEditingId);
-            if (duplicateSlug) {
-                alert('This slug is already in use. Please choose a different one.');
-                return;
-            }
+            const saveButton = document.getElementById('saveButton');
+            const originalText = saveButton.innerHTML;
+            saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+            saveButton.disabled = true;
 
-            if (currentEditingId) {
-                // Update existing category
-                const categoryIndex = categories.findIndex(c => c.id === currentEditingId);
-                if (categoryIndex !== -1) {
-                    categories[categoryIndex] = {
-                        ...categories[categoryIndex],
-                        name,
-                        slug,
-                        description,
-                        color
-                    };
-                }
-            } else {
-                // Create new category
-                const newCategory = {
-                    id: categories.length > 0 ? Math.max(...categories.map(c => c.id)) + 1 : 1,
+            try {
+                const categoryData = {
                     name,
                     slug,
                     description,
                     color,
-                    postCount: 0
+                    sort_order: sortOrder,
+                    is_active: 1
                 };
-                categories.push(newCategory);
-            }
 
-            renderCategories();
-            closeCategoryModal();
-            
-            // Show success message
-            alert(`Category ${currentEditingId ? 'updated' : 'created'} successfully!`);
+                let response;
+                if (currentEditingId) {
+                    // Update existing category
+                    response = await fetch(API_ROUTES.update(currentEditingId), {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(categoryData)
+                    });
+                } else {
+                    // Create new category
+                    response = await fetch(API_ROUTES.store, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(categoryData)
+                    });
+                }
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Reload categories
+                    await loadCategories();
+                    closeCategoryModal();
+                    showNotification(`Category ${currentEditingId ? 'updated' : 'created'} successfully!`, 'success');
+                } else {
+                    throw new Error(result.message || 'Failed to save category');
+                }
+            } catch (error) {
+                console.error('Error saving category:', error);
+                showNotification(error.message || 'Error saving category', 'error');
+            } finally {
+                saveButton.innerHTML = originalText;
+                saveButton.disabled = false;
+            }
+        }
+
+        async function loadCategories() {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                const response = await fetch(API_ROUTES.index, {
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    categories = result.categories || result.data || [];
+                    renderCategories();
+                } else {
+                    throw new Error('Failed to load categories');
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                showNotification('Error loading categories', 'error');
+            } finally {
+                loadingSpinner.classList.add('hidden');
+            }
         }
 
         function confirmDelete(id) {
@@ -452,9 +498,9 @@
                 
                 // Show warning if category has posts
                 const warningElement = document.getElementById('deleteWarning');
-                if (category.postCount > 0) {
+                if (category.post_count > 0) {
                     warningElement.classList.remove('hidden');
-                    warningElement.textContent = `This category has ${category.postCount} posts assigned to it. Deleting it will remove those assignments.`;
+                    warningElement.textContent = `This category has ${category.post_count} posts assigned to it. Deleting it will remove those assignments.`;
                 } else {
                     warningElement.classList.add('hidden');
                 }
@@ -463,21 +509,68 @@
             }
         }
 
-        function deleteCategory() {
-            if (currentEditingId) {
-                categories = categories.filter(c => c.id !== currentEditingId);
-                renderCategories();
-                document.getElementById('deleteModal').classList.add('hidden');
+        async function deleteCategory() {
+            if (!currentEditingId) return;
+
+            const deleteButton = document.getElementById('confirmDelete');
+            const originalText = deleteButton.innerHTML;
+            deleteButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Deleting...</span>';
+            deleteButton.disabled = true;
+
+            try {
+                const response = await fetch(API_ROUTES.destroy(currentEditingId), {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Remove from local array
+                    categories = categories.filter(c => c.id !== currentEditingId);
+                    renderCategories();
+                    document.getElementById('deleteModal').classList.add('hidden');
+                    showNotification('Category deleted successfully!', 'success');
+                } else {
+                    throw new Error(result.message || 'Failed to delete category');
+                }
+            } catch (error) {
+                console.error('Error deleting category:', error);
+                showNotification(error.message || 'Error deleting category', 'error');
+            } finally {
+                deleteButton.innerHTML = originalText;
+                deleteButton.disabled = false;
                 currentEditingId = null;
-                alert('Category deleted successfully!');
             }
         }
 
-        // Event listeners
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            window.location.href = 'login.html';
-        });
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg text-white z-50 transform transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500' :
+                type === 'error' ? 'bg-red-500' :
+                'bg-blue-500'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
 
+        // Event listeners
         document.getElementById('cancelDelete').addEventListener('click', function() {
             document.getElementById('deleteModal').classList.add('hidden');
             currentEditingId = null;

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->longText('content');
             $table->string('featured_image')->nullable();
             $table->enum('status', ['published', 'draft', 'pending', 'trash'])->default('draft');
+            $table->string('category_id');
             $table->enum('comment_status', ['open', 'closed'])->default('open');
             $table->enum('post_type', ['post', 'page'])->default('post');
             $table->integer('views_count')->default(0);

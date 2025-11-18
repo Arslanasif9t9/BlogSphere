@@ -83,9 +83,16 @@
             border-top: none;
             border-radius: 0 0 8px 8px;
         }
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="bg-gray-50 font-sans">
+    <!-- CSRF Token for AJAX requests -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <!-- Mobile Menu Button -->
     <button id="mobileMenuButton" class="md:hidden fixed top-4 left-4 z-50 bg-primary text-white p-2 rounded-lg">
         <i class="fas fa-bars"></i>
@@ -104,26 +111,29 @@
 
         <!-- Navigation -->
         <nav class="p-4 space-y-2">
-            <a href="dashboard.html" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="{{ route('dashboard') }}" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-chart-bar w-5"></i>
                 <span>Dashboard</span>
             </a>
-            <a href="posts.html" class="flex items-center space-x-3 p-3 bg-primary rounded-lg text-white">
+            <a href="{{ route('posts.index') }}" class="flex items-center space-x-3 p-3 bg-primary rounded-lg text-white">
                 <i class="fas fa-newspaper w-5"></i>
                 <span>Posts</span>
             </a>
-            <a href="categories.html" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="{{ route('categories.index') }}" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-tags w-5"></i>
                 <span>Categories</span>
             </a>
-            <a href="../index.html" target="_blank" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
+            <a href="{{ url('/') }}" target="_blank" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors">
                 <i class="fas fa-external-link-alt w-5"></i>
                 <span>View Site</span>
             </a>
-            <button id="logoutBtn" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-red-600 rounded-lg transition-colors w-full text-left">
-                <i class="fas fa-sign-out-alt w-5"></i>
-                <span>Logout</span>
-            </button>
+            <form action="{{ route('logout') }}" method="POST" class="w-full">
+                @csrf
+                <button type="submit" class="flex items-center space-x-3 p-3 text-gray-300 hover:bg-red-600 rounded-lg transition-colors w-full text-left">
+                    <i class="fas fa-sign-out-alt w-5"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
         </nav>
     </div>
 
@@ -150,31 +160,36 @@
             <!-- Filters and Search -->
             <div class="bg-white rounded-xl shadow-sm p-6 border mb-6">
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
-                    <div class="flex space-x-4">
+                    <div class="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-4">
                         <div class="relative">
                             <input type="text" 
                                    id="searchPosts" 
                                    placeholder="Search posts..." 
-                                   class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64">
+                                   class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent w-64"
+                                   oninput="filterPosts()">
                             <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                         </div>
-                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" onchange="filterPosts()">
                             <option value="all">All Status</option>
                             <option value="published">Published</option>
                             <option value="draft">Draft</option>
                         </select>
-                        <select id="categoryFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <select id="categoryFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" onchange="filterPosts()">
                             <option value="all">All Categories</option>
-                            <option value="technology">Technology</option>
-                            <option value="lifestyle">Lifestyle</option>
-                            <option value="business">Business</option>
-                            <option value="food-health">Food & Health</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="text-sm text-gray-500">
-                        <span id="postCount">3</span> posts found
+                        <span id="postCount">0</span> posts found
                     </div>
                 </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="flex justify-center items-center py-8 hidden">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
             </div>
 
             <!-- Posts Table -->
@@ -194,6 +209,18 @@
                             <!-- Posts will be populated here -->
                         </tbody>
                     </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="bg-white px-6 py-4 border-t border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-700">
+                            Showing <span id="paginationFrom">0</span> to <span id="paginationTo">0</span> of <span id="paginationTotal">0</span> results
+                        </div>
+                        <div class="flex space-x-2" id="pagination">
+                            <!-- Pagination buttons will be populated here -->
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -232,18 +259,22 @@
                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                                    placeholder="Enter post title">
                         </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Slug *</label>
+                            <input type="text" 
+                                   id="postSlug"
+                                   required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                   placeholder="post-url-slug">
+                        </div>
                         
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
                             <select id="postCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-                                <option value="technology">Technology</option>
-                                <option value="lifestyle">Lifestyle</option>
-                                <option value="business">Business</option>
-                                <option value="food-health">Food & Health</option>
-                                <option value="travel">Travel</option>
-                                <option value="personal-finance">Personal Finance</option>
-                                <option value="education">Education</option>
-                                <option value="entertainment">Entertainment</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         
@@ -253,6 +284,15 @@
                                 <option value="draft">Draft</option>
                                 <option value="published">Published</option>
                             </select>
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Excerpt</label>
+                            <textarea 
+                                id="postExcerpt"
+                                rows="3"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="Brief description of your post"></textarea>
                         </div>
                         
                         <div class="lg:col-span-2">
@@ -283,11 +323,13 @@
                     <button type="button" onclick="closePostModal()" class="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors">
                         Cancel
                     </button>
-                    <button type="button" id="saveDraftBtn" onclick="savePost('draft')" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
-                        Save Draft
+                    <button type="button" id="saveDraftBtn" onclick="savePost('draft')" class="px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors flex items-center space-x-2">
+                        <i class="fas fa-save"></i>
+                        <span>Save Draft</span>
                     </button>
-                    <button type="button" id="publishBtn" onclick="savePost('published')" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors">
-                        Publish
+                    <button type="button" id="publishBtn" onclick="savePost('published')" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary transition-colors flex items-center space-x-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Publish</span>
                     </button>
                 </div>
             </div>
@@ -307,8 +349,9 @@
                     <button id="cancelDelete" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
                         Cancel
                     </button>
-                    <button id="confirmDelete" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors">
-                        Delete
+                    <button id="confirmDelete" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors flex items-center justify-center space-x-2">
+                        <i class="fas fa-trash"></i>
+                        <span>Delete</span>
                     </button>
                 </div>
             </div>
@@ -318,6 +361,22 @@
     <script>
         // Initialize Quill Editor
         let quill;
+        let allPosts = [];
+        let filteredPosts = [];
+        let currentEditingId = null;
+        let currentPage = 1;
+
+        // CSRF token for AJAX requests
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // API endpoints
+        const API_BASE = '/admin/posts';
+        const API_ROUTES = {
+            data: `${API_BASE}/data`,
+            store: API_BASE,
+            update: (id) => `${API_BASE}/${id}`,
+            destroy: (id) => `${API_BASE}/${id}`
+        };
 
         function initializeQuill() {
             quill = new Quill('#editor-container', {
@@ -348,53 +407,50 @@
         // Initialize Quill when page loads
         document.addEventListener('DOMContentLoaded', function() {
             initializeQuill();
+            loadPosts();
         });
-
-        // Sample posts data
-        let posts = [
-            {
-                id: 1,
-                title: "The Future of AI in Content Creation",
-                category: "technology",
-                status: "published",
-                date: "2023-06-20",
-                content: "<h2>The Future of AI in Content Creation</h2><p>Exploring how artificial intelligence is transforming content creation and what it means for creators and businesses in the digital age.</p>",
-                image: ""
-            },
-            {
-                id: 2,
-                title: "10 Morning Habits for Productivity",
-                category: "lifestyle",
-                status: "published",
-                date: "2023-06-18",
-                content: "<h2>10 Morning Habits for Productivity</h2><p>Discover powerful morning routines that boost productivity and help you start your day right.</p>",
-                image: ""
-            },
-            {
-                id: 3,
-                title: "Remote Work Revolution Guide",
-                category: "business",
-                status: "draft",
-                date: "2023-06-15",
-                content: "<h2>Remote Work Revolution Guide</h2><p>Complete guide to building effective remote teams and creating productive work-from-home environments.</p>",
-                image: ""
-            }
-        ];
-
-        let currentEditingId = null;
 
         // Mobile menu toggle
         document.getElementById('mobileMenuButton').addEventListener('click', function() {
             document.querySelector('.sidebar').classList.toggle('mobile-open');
         });
 
-        // Initialize posts table
+        // Load posts from server
+        async function loadPosts(page = 1) {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                const response = await fetch(`${API_ROUTES.data}?page=${page}`, {
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    allPosts = result.posts;
+                    filteredPosts = [...allPosts];
+                    renderPosts();
+                    renderPagination(result.pagination);
+                } else {
+                    throw new Error('Failed to load posts');
+                }
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                showNotification('Error loading posts', 'error');
+            } finally {
+                loadingSpinner.classList.add('hidden');
+            }
+        }
+
+        // Render posts table
         function renderPosts() {
             const table = document.getElementById('postsTable');
             const emptyState = document.getElementById('emptyState');
             const postCount = document.getElementById('postCount');
             
-            if (posts.length === 0) {
+            if (filteredPosts.length === 0) {
                 table.innerHTML = '';
                 emptyState.classList.remove('hidden');
                 postCount.textContent = '0';
@@ -402,24 +458,30 @@
             }
             
             emptyState.classList.add('hidden');
-            postCount.textContent = posts.length.toString();
+            postCount.textContent = filteredPosts.length.toString();
             
-            table.innerHTML = posts.map(post => `
+            table.innerHTML = filteredPosts.map(post => `
                 <tr>
                     <td class="px-6 py-4 whitespace-nowrap">
                         <div class="flex items-center">
-                            <div class="flex-shrink-0 h-10 w-10 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
-                                <i class="fas fa-newspaper text-white"></i>
-                            </div>
+                            ${post.featured_image ? `
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <img class="h-10 w-10 rounded-lg object-cover" src="${post.featured_image}" alt="${post.title}">
+                                </div>
+                            ` : `
+                                <div class="flex-shrink-0 h-10 w-10 bg-gradient-to-r from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-newspaper text-white"></i>
+                                </div>
+                            `}
                             <div class="ml-4">
                                 <div class="text-sm font-medium text-gray-900">${post.title}</div>
-                                <div class="text-sm text-gray-500 truncate max-w-xs">${post.content.replace(/<[^>]*>/g, '').substring(0, 60)}...</div>
+                                <div class="text-sm text-gray-500 truncate max-w-xs">${post.excerpt || post.content.replace(/<[^>]*>/g, '').substring(0, 60)}...</div>
                             </div>
                         </div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                            ${post.category}
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" style="background-color: ${post.category_color || '#3B82F6'}20; color: ${post.category_color || '#3B82F6'}">
+                            ${post.category_name}
                         </span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
@@ -428,7 +490,7 @@
                         </span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        ${new Date(post.date).toLocaleDateString()}
+                        ${new Date(post.updated_at).toLocaleDateString()}
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <button onclick="editPost(${post.id})" class="text-blue-600 hover:text-blue-900 mr-3">
@@ -442,11 +504,89 @@
             `).join('');
         }
 
+        // Render pagination
+        function renderPagination(pagination) {
+            const paginationContainer = document.getElementById('pagination');
+            const fromElement = document.getElementById('paginationFrom');
+            const toElement = document.getElementById('paginationTo');
+            const totalElement = document.getElementById('paginationTotal');
+
+            fromElement.textContent = pagination.from || 0;
+            toElement.textContent = pagination.to || 0;
+            totalElement.textContent = pagination.total || 0;
+
+            let paginationHTML = '';
+
+            // Previous button
+            if (pagination.current_page > 1) {
+                paginationHTML += `
+                    <button onclick="changePage(${pagination.current_page - 1})" class="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                        Previous
+                    </button>
+                `;
+            }
+
+            // Page numbers
+            for (let i = 1; i <= pagination.last_page; i++) {
+                if (i === pagination.current_page) {
+                    paginationHTML += `
+                        <button class="px-3 py-2 text-sm border border-primary bg-primary text-white rounded-lg">
+                            ${i}
+                        </button>
+                    `;
+                } else {
+                    paginationHTML += `
+                        <button onclick="changePage(${i})" class="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                            ${i}
+                        </button>
+                    `;
+                }
+            }
+
+            // Next button
+            if (pagination.current_page < pagination.last_page) {
+                paginationHTML += `
+                    <button onclick="changePage(${pagination.current_page + 1})" class="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
+                        Next
+                    </button>
+                `;
+            }
+
+            paginationContainer.innerHTML = paginationHTML;
+        }
+
+        // Change page
+        function changePage(page) {
+            currentPage = page;
+            loadPosts(page);
+        }
+
+        // Frontend filtering
+        function filterPosts() {
+            const searchTerm = document.getElementById('searchPosts').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+
+            filteredPosts = allPosts.filter(post => {
+                const matchesSearch = post.title.toLowerCase().includes(searchTerm) ||
+                                    (post.excerpt && post.excerpt.toLowerCase().includes(searchTerm)) ||
+                                    post.content.toLowerCase().includes(searchTerm);
+                
+                const matchesStatus = statusFilter === 'all' || post.status === statusFilter;
+                const matchesCategory = categoryFilter === 'all' || post.category_id.toString() === categoryFilter;
+
+                return matchesSearch && matchesStatus && matchesCategory;
+            });
+
+            renderPosts();
+        }
+
         // Modal functions
         function openCreateModal() {
             currentEditingId = null;
             document.getElementById('modalTitle').textContent = 'Create New Post';
             document.getElementById('postForm').reset();
+            document.getElementById('postSlug').value = '';
             
             // Clear Quill editor
             quill.setContents([]);
@@ -461,14 +601,16 @@
         }
 
         function editPost(id) {
-            const post = posts.find(p => p.id === id);
+            const post = allPosts.find(p => p.id === id);
             if (post) {
                 currentEditingId = id;
                 document.getElementById('modalTitle').textContent = 'Edit Post';
                 document.getElementById('postTitle').value = post.title;
-                document.getElementById('postCategory').value = post.category;
+                document.getElementById('postSlug').value = post.slug;
+                document.getElementById('postCategory').value = post.category_id;
                 document.getElementById('postStatus').value = post.status;
-                document.getElementById('postImage').value = post.image || '';
+                document.getElementById('postExcerpt').value = post.excerpt || '';
+                document.getElementById('postImage').value = post.featured_image || '';
                 
                 // Set Quill content
                 quill.root.innerHTML = post.content;
@@ -477,52 +619,85 @@
             }
         }
 
-        function savePost(status) {
-            const title = document.getElementById('postTitle').value;
+        async function savePost(status) {
+            const title = document.getElementById('postTitle').value.trim();
+            const slug = document.getElementById('postSlug').value.trim();
             const category = document.getElementById('postCategory').value;
-            const image = document.getElementById('postImage').value;
+            const excerpt = document.getElementById('postExcerpt').value.trim();
+            const image = document.getElementById('postImage').value.trim();
             
             // Get content from Quill editor
             const content = quill.root.innerHTML;
 
-            if (!title || !content || content === '<p><br></p>') {
+            if (!title || !slug || !content || content === '<p><br></p>') {
                 alert('Please fill in all required fields');
                 return;
             }
 
-            if (currentEditingId) {
-                // Update existing post
-                const postIndex = posts.findIndex(p => p.id === currentEditingId);
-                if (postIndex !== -1) {
-                    posts[postIndex] = {
-                        ...posts[postIndex],
-                        title,
-                        category,
-                        status,
-                        content,
-                        image,
-                        date: new Date().toISOString().split('T')[0]
-                    };
-                }
-            } else {
-                // Create new post
-                const newPost = {
-                    id: posts.length > 0 ? Math.max(...posts.map(p => p.id)) + 1 : 1,
-                    title,
-                    category,
-                    status,
-                    content,
-                    image,
-                    date: new Date().toISOString().split('T')[0]
-                };
-                posts.push(newPost);
+            // Validate slug format
+            if (!/^[a-z0-9-]+$/.test(slug)) {
+                alert('Slug can only contain lowercase letters, numbers, and hyphens');
+                return;
             }
 
-            renderPosts();
-            closePostModal();
-            
-            // Show success message
-            alert(`Post ${currentEditingId ? 'updated' : 'created'} successfully!`);
+            const saveButton = status === 'published' ? document.getElementById('publishBtn') : document.getElementById('saveDraftBtn');
+            const originalText = saveButton.innerHTML;
+            saveButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving...</span>';
+            saveButton.disabled = true;
+
+            try {
+                const postData = {
+                    title,
+                    slug,
+                    excerpt,
+                    content,
+                    featured_image: image,
+                    status,
+                    category_id: category
+                };
+
+                let response;
+                if (currentEditingId) {
+                    // Update existing post
+                    response = await fetch(API_ROUTES.update(currentEditingId), {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(postData)
+                    });
+                } else {
+                    // Create new post
+                    response = await fetch(API_ROUTES.store, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(postData)
+                    });
+                }
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Reload posts
+                    await loadPosts(currentPage);
+                    closePostModal();
+                    showNotification(`Post ${currentEditingId ? 'updated' : 'created'} successfully!`, 'success');
+                } else {
+                    throw new Error(result.message || 'Failed to save post');
+                }
+            } catch (error) {
+                console.error('Error saving post:', error);
+                showNotification(error.message || 'Error saving post', 'error');
+            } finally {
+                saveButton.innerHTML = originalText;
+                saveButton.disabled = false;
+            }
         }
 
         function confirmDelete(id) {
@@ -530,21 +705,67 @@
             document.getElementById('deleteModal').classList.remove('hidden');
         }
 
-        function deletePost() {
-            if (currentEditingId) {
-                posts = posts.filter(p => p.id !== currentEditingId);
-                renderPosts();
-                document.getElementById('deleteModal').classList.add('hidden');
+        async function deletePost() {
+            if (!currentEditingId) return;
+
+            const deleteButton = document.getElementById('confirmDelete');
+            const originalText = deleteButton.innerHTML;
+            deleteButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Deleting...</span>';
+            deleteButton.disabled = true;
+
+            try {
+                const response = await fetch(API_ROUTES.destroy(currentEditingId), {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Reload posts
+                    await loadPosts(currentPage);
+                    document.getElementById('deleteModal').classList.add('hidden');
+                    showNotification('Post deleted successfully!', 'success');
+                } else {
+                    throw new Error(result.message || 'Failed to delete post');
+                }
+            } catch (error) {
+                console.error('Error deleting post:', error);
+                showNotification(error.message || 'Error deleting post', 'error');
+            } finally {
+                deleteButton.innerHTML = originalText;
+                deleteButton.disabled = false;
                 currentEditingId = null;
-                alert('Post deleted successfully!');
             }
         }
 
-        // Event listeners
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            window.location.href = 'login.html';
-        });
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg text-white z-50 transform transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500' :
+                type === 'error' ? 'bg-red-500' :
+                'bg-blue-500'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
 
+        // Event listeners
         document.getElementById('cancelDelete').addEventListener('click', function() {
             document.getElementById('deleteModal').classList.add('hidden');
             currentEditingId = null;
@@ -566,6 +787,17 @@
             }
         });
 
+        // Auto-generate slug from title
+        document.getElementById('postTitle').addEventListener('input', function() {
+            if (!currentEditingId) {
+                const title = this.value.trim();
+                const slug = title.toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '');
+                document.getElementById('postSlug').value = slug;
+            }
+        });
+
         // Close mobile menu when clicking on a link
         document.querySelectorAll('.sidebar a').forEach(link => {
             link.addEventListener('click', function() {
@@ -574,17 +806,6 @@
                 }
             });
         });
-
-        // Auto-generate slug from title
-        document.getElementById('postTitle').addEventListener('input', function() {
-            if (!currentEditingId) {
-                const title = this.value;
-                // You can add slug generation logic here if needed
-            }
-        });
-
-        // Initialize
-        renderPosts();
     </script>
 </body>
 </html>
